@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20.19.0, 22]
+        node: [22.19.0, 22]
     steps:
       - name: Checkout lab
         uses: actions/checkout@v4
@@ -219,7 +219,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20.19.0, 22]
+        node: [22.19.0, 22]
     steps:
       - name: Checkout lab
         uses: actions/checkout@v4
