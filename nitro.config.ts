@@ -13,15 +13,8 @@ const prerenderedPageCacheHeaders = {
 };
 
 export default defineNitroConfig({
-  cloudflare: {
-    nodeCompat: true
-  },
-  alias: {
-    "@": process.cwd(),
-    "~": process.cwd()
-  },
   compatibilityDate: "2026-05-02",
-  ignore: ["modules/**", "plugins/**", "middleware/**", "api/**", "routes/**"],
+  ignore: ["modules/**", "plugins/**", "middleware/**"],
   scanDirs: [".resux-nitro"],
   publicAssets: [
     {
@@ -59,12 +52,12 @@ export default defineNitroConfig({
     },
     "/__resux/plugins/**": {
       headers: {
-        "cache-control": "no-store"
+        "cache-control": "public, max-age=31536000, immutable"
       }
     },
     "/__resux/middleware/**": {
       headers: {
-        "cache-control": "no-store"
+        "cache-control": "public, max-age=31536000, immutable"
       }
     },
     "/__resux/image": {
@@ -80,7 +73,7 @@ export default defineNitroConfig({
     },
     "/media-test/videos/**": {
       headers: mediaFixtureCacheHeaders
-    },    "/__resux/runtime/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },    "/__resux/chunks/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
+    },
     "/api/**": {
       headers: {
         "cache-control": "no-store"
