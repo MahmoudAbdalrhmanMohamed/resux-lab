@@ -95,5 +95,7 @@ export default defineResuxConfig({
   projectType: "education",
   halalAI: {
     enabled: true,
+    // The /media test page renders about 950 KB of HTML; the default 256,000-character cap would withhold it with 451.
+    runtimeScanMaxCharacters: 2_000_000,
   }
 });
