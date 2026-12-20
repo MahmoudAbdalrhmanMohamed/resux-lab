@@ -10,6 +10,9 @@ export default defineResuxConfig({
       google: [{ name: "Inter", weights: [400, 700], display: "swap", strategy: "eager" }],
       preconnect: true,
       strategy: "eager",
+      // Tailwind's default mono stack names Liberation Mono, a Linux system font no provider has. Until the framework
+      // stops failing a build for a family no provider can serve, the lab names it here so its build can run.
+      scan: { ignore: ["Liberation Mono"] },
     }],
     ["./modules/lab.ts", { label: "Resux Lab Bench" }],
   ],

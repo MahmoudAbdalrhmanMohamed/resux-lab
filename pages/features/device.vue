@@ -1,11 +1,16 @@
 <script setup>
-import { useDevice, parseUserAgent } from "resuxjs";
+import { useDevice } from "resuxjs";
 import { ref, computed } from "vue";
 
 const device = useDevice();
 const customUa = ref("Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15");
 
-const parsedCustom = computed(() => parseUserAgent(customUa.value));
+// parseUserAgent is server-only in 1.16.0: the compiler refuses the import in browser code because the client runtime
+// does not export it. This page shows two flags for a user-agent string the visitor types, so it reads them here.
+const parsedCustom = computed(() => ({
+  isIos: /iPhone|iPad|iPod/i.test(customUa.value),
+  isMobile: /Mobi|Android|iPhone|iPad|iPod/i.test(customUa.value),
+}));
 </script>
 
 <template>
